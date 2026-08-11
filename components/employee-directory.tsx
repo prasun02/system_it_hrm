@@ -73,7 +73,7 @@ export function EmployeeDirectory() {
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "peopleaxis-employee-directory.csv";
+    anchor.download = "system-it-employee-directory.csv";
     anchor.click();
     URL.revokeObjectURL(url);
   }

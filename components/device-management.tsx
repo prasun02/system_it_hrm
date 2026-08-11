@@ -51,7 +51,7 @@ export function DeviceManagement() {
             <thead><tr><th>Device</th><th>Branch & location</th><th>Connection</th><th>Status</th><th>Last seen</th><th>Employees</th><th>Today</th><th>Sync</th></tr></thead>
             <tbody>{filtered.map((device) => (
               <tr key={device.id} onClick={() => setSelected(device)}>
-                <td><strong className="table-primary">{device.id}</strong><span className="table-secondary">{device.name}</span><Badge tone="info">DEMO</Badge></td>
+                <td><strong className="table-primary">{device.id}</strong><span className="table-secondary">{device.name}</span><Badge tone="info">DEMO / SIMULATED DEVICE</Badge></td>
                 <td><strong className="table-primary">{device.branch}</strong><span className="table-secondary">{device.location}</span></td>
                 <td><span className="mono-id">{device.ip}:{device.port}</span><span className="table-secondary">{device.connection}</span></td>
                 <td><Badge tone={statusTone(device.status)}>{device.status}</Badge></td>
@@ -93,7 +93,7 @@ function AddDeviceDialog({ onClose, onSaved }: { onClose: () => void; onSaved: (
 
 function DeviceDetails({ device, onClose }: { device: AttendanceDevice; onClose: () => void }) {
   return <div className="device-detail-overlay" role="presentation" onMouseDown={onClose}><aside className="device-detail-drawer" role="dialog" aria-modal="true" aria-label={`${device.id} details`} onMouseDown={(event) => event.stopPropagation()}>
-    <div className="drawer-header"><div><span className="demo-label">DEMO DEVICE</span><h2>{device.id}</h2><p>{device.name}</p></div><button type="button" aria-label="Close device details" onClick={onClose}>×</button></div>
+    <div className="drawer-header"><div><span className="demo-label">DEMO / SIMULATED DEVICE</span><h2>{device.id}</h2><p>{device.name}</p></div><button type="button" aria-label="Close device details" onClick={onClose}>×</button></div>
     <div className="drawer-status"><Badge tone={statusTone(device.status)}>{device.status}</Badge><span>Last seen {device.lastSeen}</span></div>
     <dl className="device-detail-grid">
       <div><dt>Branch</dt><dd>{device.branch}</dd></div><div><dt>Location</dt><dd>{device.location}</dd></div>

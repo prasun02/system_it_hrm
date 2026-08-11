@@ -17,7 +17,7 @@ export default function EmployeesPage() {
         actions={
           <>
             <button className="button button-secondary" type="button">Import</button>
-            <Link className="button button-primary" href="/employees/PX-0001">
+            <Link className="button button-primary" href="/employees/SIT-0001">
               + Add employee
             </Link>
           </>

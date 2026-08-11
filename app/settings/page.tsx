@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui";
 import { SettingsForm } from "@/components/settings-form";
+import { getCompanySettings } from "@/lib/company-settings";
 
 export const metadata: Metadata = {
   title: "Company settings",
 };
 
-export default function SettingsPage() {
+export default async function SettingsPage() {
+  const company = await getCompanySettings();
   return (
     <main className="page">
       <PageHeader
@@ -24,7 +26,7 @@ export default function SettingsPage() {
           <a href="#company">Document storage</a>
           <a href="#company">Audit & security</a>
         </aside>
-        <SettingsForm />
+        <SettingsForm company={company} />
       </div>
     </main>
   );

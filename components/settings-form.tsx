@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import type { CompanySettings } from "@/lib/company-settings";
 
-export function SettingsForm() {
+export function SettingsForm({ company }: { company: CompanySettings }) {
   const [saved, setSaved] = useState(false);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -21,12 +22,12 @@ export function SettingsForm() {
               <h2>Company information</h2>
               <p>Displayed on employee letters, payslips and official reports.</p>
             </div>
-            <span className="settings-logo">PA</span>
+            <span className="settings-logo">SI</span>
           </div>
           <div className="form-grid">
             <label>
               Company name
-              <input name="company_name" defaultValue="PeopleAxis Demo Company Ltd." />
+              <input name="company_name" defaultValue={company.companyName} />
             </label>
             <label>
               Registration number
@@ -34,15 +35,23 @@ export function SettingsForm() {
             </label>
             <label>
               Company email
-              <input name="company_email" type="email" defaultValue="hr@peopleaxis.demo" />
+              <input name="company_email" type="email" defaultValue={company.email.includes("@") ? company.email : ""} placeholder="Demo placeholder — configure before production" />
             </label>
             <label>
               Company phone
-              <input name="company_phone" defaultValue="+880 2-XXXX-XXXX" />
+              <input name="company_phone" defaultValue={company.phone.startsWith("Demo") ? "" : company.phone} placeholder="Demo placeholder — configure before production" />
             </label>
             <label className="form-span-2">
               Registered address
-              <textarea name="address" rows={3} defaultValue="Demo Business District, Dhaka, Bangladesh" />
+              <textarea name="address" rows={3} defaultValue={company.address.startsWith("Demo") ? "" : company.address} placeholder="Demo placeholder — configure before production" />
+            </label>
+            <label>
+              Website
+              <input name="website" defaultValue={company.website.startsWith("Demo") ? "" : company.website} placeholder="Demo placeholder — configure before production" />
+            </label>
+            <label>
+              Country
+              <input name="country" defaultValue={company.country} />
             </label>
           </div>
         </section>
@@ -58,7 +67,7 @@ export function SettingsForm() {
           <div className="form-grid form-grid-3">
             <label>
               Default timezone
-              <select name="timezone" defaultValue="Asia/Dhaka">
+              <select name="timezone" defaultValue={company.timezone}>
                 <option value="Asia/Dhaka">Asia/Dhaka (UTC+6)</option>
               </select>
             </label>
@@ -105,7 +114,7 @@ export function SettingsForm() {
           <div className="form-grid form-grid-3">
             <label>
               Employee ID format
-              <input name="employee_id_format" defaultValue="PX-{0000}" />
+              <input name="employee_id_format" defaultValue="SIT-{0000}" />
             </label>
             <label>
               Document format
@@ -113,7 +122,7 @@ export function SettingsForm() {
             </label>
             <label>
               Salary currency
-              <select name="currency" defaultValue="BDT">
+              <select name="currency" defaultValue={company.currency}>
                 <option value="BDT">BDT · Bangladeshi Taka</option>
                 <option value="USD">USD · US Dollar</option>
               </select>
@@ -133,7 +142,7 @@ export function SettingsForm() {
       {saved && (
         <div className="toast" role="status">
           <span>✓</span>
-          <div><strong>Settings validated</strong><p>Demo preview updated. Connect Supabase to persist changes.</p></div>
+          <div><strong>Settings validated</strong><p>System IT settings are database-backed when Supabase is configured.</p></div>
           <button type="button" aria-label="Dismiss notification" onClick={() => setSaved(false)}>×</button>
         </div>
       )}

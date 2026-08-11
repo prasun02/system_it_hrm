@@ -1,4 +1,5 @@
 export const roles = [
+  "SYSTEM_ADMIN",
   "super_admin",
   "management",
   "hr_admin",
@@ -34,11 +35,13 @@ export const permissions = [
   "VIEW_DEVICE_ERRORS",
   "MANAGE_DEVICE_INTEGRATION",
   "VIEW_DEVICE_CREDENTIALS",
+  "DEMO_CONTROL",
 ] as const;
 
 export type Permission = (typeof permissions)[number];
 
 export const rolePermissions: Record<Role, readonly Permission[]> = {
+  SYSTEM_ADMIN: permissions,
   super_admin: permissions,
   management: [
     "employees.read",

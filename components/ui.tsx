@@ -37,15 +37,17 @@ export function StatCard({
   detail,
   trend,
   tone,
+  href,
 }: {
   label: string;
   value: string;
   detail: string;
   trend: string;
   tone: "navy" | "green" | "blue" | "orange";
+  href?: string;
 }) {
-  return (
-    <article className={`stat-card stat-${tone}`}>
+  const content = (
+    <article className={`stat-card stat-${tone} ${href ? "stat-card-link" : ""}`}>
       <div className="stat-top">
         <span className="stat-icon" aria-hidden="true">
           {tone === "green" ? "✓" : tone === "blue" ? "◇" : tone === "orange" ? "!" : "◎"}
@@ -57,6 +59,7 @@ export function StatCard({
       <span className="stat-detail">{detail}</span>
     </article>
   );
+  return href ? <Link href={href}>{content}</Link> : content;
 }
 
 export function ProgressBar({
@@ -78,3 +81,4 @@ export function ProgressBar({
     </div>
   );
 }
+import Link from "next/link";

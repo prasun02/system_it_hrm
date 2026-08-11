@@ -49,7 +49,7 @@ create table public.companies (
   late_grace_minutes integer not null default 10 check (late_grace_minutes between 0 and 120),
   probation_months integer not null default 6 check (probation_months between 1 and 24),
   notice_period_days integer not null default 30 check (notice_period_days between 0 and 365),
-  employee_number_format text not null default 'PX-{0000}',
+  employee_number_format text not null default 'SIT-{0000}',
   document_number_format text not null default 'DOC-{YYYY}-{0000}',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),

@@ -34,12 +34,14 @@ yarn-error.log*
 
 # local Codex preview logs
 .codex-dev.*.log
+.codex-prod.*.log
 
 # vercel
 .vercel
 
 # typescript
 next-env.d.ts
+tsconfig.tsbuildinfo
 /dist/
 /.wrangler/
 /outputs/

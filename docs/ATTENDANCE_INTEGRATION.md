@@ -13,7 +13,7 @@ Attendance terminals
   -> durable event queue
   -> attendance processor
   -> Supabase PostgreSQL
-  -> role-aware PeopleAxis dashboards
+  -> role-aware System IT HRM dashboards
 ```
 
 The browser must never connect directly to an attendance terminal. Terminal passwords, tokens, and client certificates belong in an approved secret manager. `private.attendance_device_credentials` stores opaque secret references only and requires `VIEW_DEVICE_CREDENTIALS`.

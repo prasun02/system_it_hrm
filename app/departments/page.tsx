@@ -17,8 +17,8 @@ export default function DepartmentsPage() {
       />
 
       <section className="org-summary">
-        <div><span>Departments</span><strong>5</strong><small>Across 2 branches</small></div>
-        <div><span>Average team size</span><strong>20</strong><small>Employees per department</small></div>
+        <div><span>Departments</span><strong>10</strong><small>Across 5 branches</small></div>
+        <div><span>Average team size</span><strong>10</strong><small>Employees per department</small></div>
         <div><span>Open positions</span><strong>7</strong><small>3 marked urgent</small></div>
         <div><span>Reporting gaps</span><strong>2</strong><small>Employees need managers</small></div>
       </section>

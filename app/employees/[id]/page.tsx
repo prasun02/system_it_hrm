@@ -162,7 +162,7 @@ export default async function EmployeeProfilePage({
             <p className="section-kicker">Audit trail</p>
             <h2>Recent activity</h2>
             <div className="timeline">
-              <div><span /><p><strong>Profile reviewed</strong><small>Today, 4:20 PM · Ayesha Khan</small></p></div>
+              <div><span /><p><strong>Profile reviewed</strong><small>Today, 4:20 PM · Bandhan</small></p></div>
               <div><span /><p><strong>Document verified</strong><small>25 Jul, 11:14 AM · Samira Noor</small></p></div>
               <div><span /><p><strong>Role assignment updated</strong><small>18 Jul, 2:03 PM · System</small></p></div>
             </div>

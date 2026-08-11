@@ -58,7 +58,7 @@ export function EmployeeEnrollment() {
         </article>)}
       </div>
     </section>
-    <section className="panel temporary-assignment"><div><span className="section-kicker">Cross-branch access</span><h2>Rahim Ahmed · PX-0025</h2><p>Home branch: Dhaka Head Office</p></div><div><strong>Temporary Barishal assignment</strong><span>15 Aug 2026 → 20 Aug 2026</span><small>BSL-FACE-01 · Auto-remove after expiry</small></div><Badge tone="success">Authorized</Badge><button className="button button-secondary" type="button" onClick={() => command("Temporary assignment review", "PX-0025")}>Manage assignment</button></section>
+    <section className="panel temporary-assignment"><div><span className="section-kicker">Cross-branch access</span><h2>Rahim Ahmed · SIT-0025</h2><p>Home branch: Dhaka Head Office</p></div><div><strong>Temporary Barishal assignment</strong><span>15 Aug 2026 → 20 Aug 2026</span><small>BSL-FACE-01 · Auto-remove after expiry</small></div><Badge tone="success">Authorized</Badge><button className="button button-secondary" type="button" onClick={() => command("Temporary assignment review", "SIT-0025")}>Manage assignment</button></section>
     {toast && <div className="attendance-toast" role="status"><span>✓</span>{toast}<button type="button" onClick={() => setToast("")}>×</button></div>}
   </>;
 }
