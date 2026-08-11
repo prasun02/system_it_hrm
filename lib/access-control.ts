@@ -23,6 +23,17 @@ export const permissions = [
   "roles.manage",
   "audit.read",
   "reports.read",
+  "VIEW_ATTENDANCE_DEVICES",
+  "ADD_ATTENDANCE_DEVICE",
+  "EDIT_ATTENDANCE_DEVICE",
+  "DELETE_ATTENDANCE_DEVICE",
+  "SYNC_EMPLOYEE_DEVICE",
+  "VIEW_RAW_ATTENDANCE",
+  "PROCESS_ATTENDANCE",
+  "CORRECT_ATTENDANCE",
+  "VIEW_DEVICE_ERRORS",
+  "MANAGE_DEVICE_INTEGRATION",
+  "VIEW_DEVICE_CREDENTIALS",
 ] as const;
 
 export type Permission = (typeof permissions)[number];
@@ -35,6 +46,9 @@ export const rolePermissions: Record<Role, readonly Permission[]> = {
     "documents.read",
     "audit.read",
     "reports.read",
+    "VIEW_ATTENDANCE_DEVICES",
+    "VIEW_RAW_ATTENDANCE",
+    "VIEW_DEVICE_ERRORS",
   ],
   hr_admin: [
     "employees.read",
@@ -44,11 +58,23 @@ export const rolePermissions: Record<Role, readonly Permission[]> = {
     "documents.write",
     "audit.read",
     "reports.read",
+    "VIEW_ATTENDANCE_DEVICES",
+    "SYNC_EMPLOYEE_DEVICE",
+    "VIEW_RAW_ATTENDANCE",
+    "PROCESS_ATTENDANCE",
+    "CORRECT_ATTENDANCE",
+    "VIEW_DEVICE_ERRORS",
   ],
   payroll_officer: ["employees.read", "bank.read", "reports.read"],
   department_head: ["employees.read_team", "reports.read"],
   employee: ["employees.read_self", "documents.read"],
-  attendance_operator: ["employees.read"],
+  attendance_operator: [
+    "employees.read",
+    "VIEW_ATTENDANCE_DEVICES",
+    "VIEW_RAW_ATTENDANCE",
+    "PROCESS_ATTENDANCE",
+    "VIEW_DEVICE_ERRORS",
+  ],
 };
 
 export function hasPermission(role: Role, permission: Permission) {

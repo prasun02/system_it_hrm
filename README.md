@@ -1,6 +1,6 @@
 # PeopleAxis HRM
 
-PeopleAxis is a secure, responsive Human Resource Management application designed for a company of approximately 100 employees. This repository contains the completed Phase 1 foundation: organization setup, role-aware navigation, management dashboard, employee directory and profiles, employee documents, onboarding status, company settings, audit history, Supabase migrations, Row Level Security, and 100 synthetic demo employees.
+PeopleAxis is a secure, responsive Human Resource Management application designed for a multi-branch company of approximately 100 employees. The repository contains the Phase 1 organization and employee foundation plus a central biometric attendance module: branch/device health, live events, employee enrollment, cross-branch assignments, immutable raw evidence, unmatched attendance, processing records, integration errors, audit-ready device commands, and simulated hardware scenarios.
 
 ## Technology
 
@@ -17,6 +17,7 @@ PeopleAxis is a secure, responsive Human Resource Management application designe
 app/                      Routes, layouts, and product pages
 components/               Reusable shell, tables, forms, and UI primitives
 lib/
+  attendance/             Provider contracts and safe event processing rules
   auth/                   Server-side authorization guards
   supabase/               Browser and server Supabase clients
   types/                  Database record types
@@ -38,7 +39,7 @@ tests/                    Render and security foundation tests
 6. Apply `supabase/seed.sql`.
 7. Start the application with `npm run dev`.
 
-The UI runs with synthetic preview data without Supabase. Persistent writes and real sign-in require the environment values and database setup.
+The UI runs with synthetic preview data without Supabase or physical attendance hardware. Persistent writes, real sign-in, device credentials, and hardware connectivity require the environment values, database setup, and a trusted server-side attendance integration service.
 
 ## Supabase migrations
 
@@ -85,4 +86,4 @@ See [docs/TESTING.md](docs/TESTING.md) for the role-isolation checklist and [doc
 
 ## Development phases
 
-Phase 1 is implemented in this repository. Attendance and leave follow in Phase 2; payroll in Phase 3; lifecycle and assets in Phase 4; performance and recruitment in Phase 5; and advanced HR workflows in Phase 6. See [docs/PHASE_PLAN.md](docs/PHASE_PLAN.md).
+The employee foundation and central biometric attendance slice are implemented. Leave remains in Phase 2; payroll follows in Phase 3; lifecycle and assets in Phase 4; performance and recruitment in Phase 5; and advanced HR workflows in Phase 6. See [docs/PHASE_PLAN.md](docs/PHASE_PLAN.md) and [docs/ATTENDANCE_INTEGRATION.md](docs/ATTENDANCE_INTEGRATION.md).

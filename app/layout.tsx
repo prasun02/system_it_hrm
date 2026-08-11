@@ -37,10 +37,10 @@ export async function generateMetadata(): Promise<Metadata> {
       type: "website",
       images: [
         {
-          url: new URL("/og.png", origin).toString(),
+          url: new URL("/og-attendance.png", origin).toString(),
           width: 1664,
           height: 960,
-          alt: "PeopleAxis HRM workforce management dashboard",
+          alt: "PeopleAxis HRM central attendance command center",
         },
       ],
     },
@@ -48,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: "PeopleAxis HRM",
       description,
-      images: [new URL("/og.png", origin).toString()],
+      images: [new URL("/og-attendance.png", origin).toString()],
     },
   };
 }

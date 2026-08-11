@@ -120,7 +120,18 @@ values
   ('bank.read', 'payroll', 'View protected employee payment information'),
   ('roles.manage', 'security', 'Assign roles and maintain permissions'),
   ('audit.read', 'audit', 'View immutable audit events'),
-  ('reports.read', 'reports', 'View authorized management reports')
+  ('reports.read', 'reports', 'View authorized management reports'),
+  ('VIEW_ATTENDANCE_DEVICES', 'attendance', 'View attendance devices and health'),
+  ('ADD_ATTENDANCE_DEVICE', 'attendance', 'Register attendance devices'),
+  ('EDIT_ATTENDANCE_DEVICE', 'attendance', 'Edit attendance devices'),
+  ('DELETE_ATTENDANCE_DEVICE', 'attendance', 'Disable or remove attendance devices'),
+  ('SYNC_EMPLOYEE_DEVICE', 'attendance', 'Send capability-aware employee commands'),
+  ('VIEW_RAW_ATTENDANCE', 'attendance', 'View immutable raw attendance events'),
+  ('PROCESS_ATTENDANCE', 'attendance', 'Process raw events into attendance'),
+  ('CORRECT_ATTENDANCE', 'attendance', 'Correct processed attendance with reason'),
+  ('VIEW_DEVICE_ERRORS', 'attendance', 'View device and integration errors'),
+  ('MANAGE_DEVICE_INTEGRATION', 'attendance', 'Manage integration configuration and retries'),
+  ('VIEW_DEVICE_CREDENTIALS', 'attendance', 'Access protected credential references')
 on conflict (key) do nothing;
 
 insert into public.roles (company_id, key, name, description, is_system)
@@ -154,12 +165,12 @@ from public.roles role
 join public.companies company on company.id = role.company_id
 join public.permissions permission on permission.key = any (
   case role.key
-    when 'management' then array['employees.read','employees.read_sensitive','documents.read','audit.read','reports.read']
-    when 'hr_admin' then array['employees.read','employees.write','employees.read_sensitive','documents.read','documents.write','audit.read','reports.read']
+    when 'management' then array['employees.read','employees.read_sensitive','documents.read','audit.read','reports.read','VIEW_ATTENDANCE_DEVICES','VIEW_RAW_ATTENDANCE','VIEW_DEVICE_ERRORS']
+    when 'hr_admin' then array['employees.read','employees.write','employees.read_sensitive','documents.read','documents.write','audit.read','reports.read','VIEW_ATTENDANCE_DEVICES','SYNC_EMPLOYEE_DEVICE','VIEW_RAW_ATTENDANCE','PROCESS_ATTENDANCE','CORRECT_ATTENDANCE','VIEW_DEVICE_ERRORS']
     when 'payroll_officer' then array['employees.read','bank.read','reports.read']
     when 'department_head' then array['employees.read_team','reports.read']
     when 'employee' then array['employees.read_self','documents.read']
-    when 'attendance_operator' then array['employees.read']
+    when 'attendance_operator' then array['employees.read','VIEW_ATTENDANCE_DEVICES','VIEW_RAW_ATTENDANCE','PROCESS_ATTENDANCE','VIEW_DEVICE_ERRORS']
     else array[]::text[]
   end
 )

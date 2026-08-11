@@ -50,6 +50,28 @@ test("server-renders the synthetic employee directory", async () => {
   assert.match(html, /Samira Noor/);
 });
 
+test("server-renders the central biometric attendance module", async () => {
+  const [overview, devices, monitor, enrollment, raw, errors] = await Promise.all([
+    render("/attendance"),
+    render("/attendance/devices"),
+    render("/attendance/live-monitor"),
+    render("/attendance/enrollment"),
+    render("/attendance/raw-events"),
+    render("/attendance/errors"),
+  ]);
+
+  for (const response of [overview, devices, monitor, enrollment, raw, errors]) {
+    assert.equal(response.status, 200);
+  }
+
+  assert.match(await overview.text(), /Attendance command center/);
+  assert.match(await devices.text(), /Central device registry/);
+  assert.match(await monitor.text(), /Live attendance events/);
+  assert.match(await enrollment.text(), /One identity across every device/);
+  assert.match(await raw.text(), /Immutable raw evidence/);
+  assert.match(await errors.text(), /Integration error center/);
+});
+
 test("ships security foundations without starter artifacts or secret values", async () => {
   const [packageJson, rls, environment] = await Promise.all([
     readFile(new URL("package.json", root), "utf8"),

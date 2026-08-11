@@ -23,7 +23,7 @@ const navigation: Array<{ label: string; items: NavItem[] }> = [
   {
     label: "Workforce",
     items: [
-      { label: "Attendance", symbol: "◷", badge: "Phase 2" },
+      { label: "Attendance", href: "/attendance", symbol: "◷", badge: "Live" },
       { label: "Leave", symbol: "◇" },
       { label: "Shifts & roster", symbol: "↻" },
       { label: "Payroll", symbol: "৳", badge: "Phase 3" },
